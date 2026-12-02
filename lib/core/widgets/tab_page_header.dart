@@ -30,7 +30,9 @@ class TabPageHeader extends StatelessWidget {
     final double subtitleHeight = subtitle == null
         ? 0
         : (subtitleStyle?.fontSize ?? 12) * (subtitleStyle?.height ?? 1.3);
-    final double contentHeight = titleHeight + subtitleHeight;
+    // The extra half pixel absorbs text layout rounding that otherwise
+    // overflows the fixed-height column by a fraction of a pixel.
+    final double contentHeight = titleHeight + subtitleHeight + 0.5;
     return Padding(
       // Compact top padding: every tab page (Beranda, Transaksi, Anggaran,
       // Laporan, Setelan) starts its title on the same line, close to the top.
