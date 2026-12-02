@@ -120,7 +120,7 @@ Future<bool> authenticateWithBiometrics(WidgetRef ref) async {
     return await ref
         .read(localAuthenticationProvider)
         .authenticate(
-          localizedReason: 'Autentikasi untuk membuka FinTrack.',
+          localizedReason: 'Autentikasi untuk membuka feinance.',
           biometricOnly: true,
           persistAcrossBackgrounding: true,
         );
@@ -137,7 +137,7 @@ Future<bool> authenticateWithBiometrics(WidgetRef ref) async {
 Future<bool> authenticateWithDeviceCredentials(WidgetRef ref) async {
   try {
     return await ref.read(deviceAuthenticatorProvider)(
-      localizedReason: 'Verifikasi perangkat untuk membuat PIN baru FinTrack.',
+      localizedReason: 'Verifikasi perangkat untuk membuat PIN baru feinance.',
       biometricOnly: false,
     );
   } on Object {

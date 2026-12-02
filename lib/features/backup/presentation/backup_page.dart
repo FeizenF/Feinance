@@ -61,7 +61,7 @@ class _BackupPageState extends ConsumerState<BackupPage> {
       fileName: 'fintrack-backup-${_stamp(now)}.json',
       bytes: bytes,
       mimeType: 'application/json',
-      dialogTitle: 'Simpan backup FinTrack',
+      dialogTitle: 'Simpan backup feinance',
     );
     if (saved == null || !mounted) return;
     await _saveLastBackup(now);
@@ -175,7 +175,7 @@ class _BackupPageState extends ConsumerState<BackupPage> {
     final PlatformFile? file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: <String>['json'],
-      dialogTitle: 'Pilih backup FinTrack',
+      dialogTitle: 'Pilih backup feinance',
     );
     if (file == null) return;
     final int? fileLength = await file.length();

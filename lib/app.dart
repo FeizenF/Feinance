@@ -16,7 +16,7 @@ class FinTrackApp extends ConsumerWidget {
     final ThemeMode themeMode = ref.watch(themeModeProvider);
     final GoRouter router = ref.watch(routerProvider);
     return MaterialApp.router(
-      title: 'FinTrack',
+      title: 'feinance',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),

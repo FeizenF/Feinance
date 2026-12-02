@@ -665,7 +665,7 @@ class _LockScreenState extends State<_LockScreen> {
           _LockBadge(icon: Icons.lock_rounded, compact: compact),
           SizedBox(height: compact ? AppSpacing.md : AppSpacing.lg),
           Text(
-            'FinTrack terkunci',
+            'feinance terkunci',
             textAlign: TextAlign.center,
             style: theme.textTheme.headlineSmall,
           ),

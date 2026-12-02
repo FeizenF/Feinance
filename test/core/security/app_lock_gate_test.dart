@@ -158,7 +158,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('UNLOCKED_CONTENT'), findsOneWidget);
-    expect(find.text('FinTrack terkunci'), findsNothing);
+    expect(find.text('feinance terkunci'), findsNothing);
   });
 
   testWidgets('AppLockGate blocks with lock screen and unlocks on valid PIN', (
@@ -173,14 +173,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('FinTrack terkunci'), findsOneWidget);
+    expect(find.text('feinance terkunci'), findsOneWidget);
     expect(find.text('UNLOCKED_CONTENT'), findsNothing);
     expect(find.byIcon(Icons.fingerprint_rounded), findsNothing);
 
     await _enterPin(tester, '1234');
 
     expect(find.text('UNLOCKED_CONTENT'), findsOneWidget);
-    expect(find.text('FinTrack terkunci'), findsNothing);
+    expect(find.text('feinance terkunci'), findsNothing);
   });
 
   testWidgets('AppLockGate rejects invalid PIN and stays locked', (
@@ -281,7 +281,7 @@ void main() {
     expect(find.textContaining('Verifikasi perangkat gagal'), findsOneWidget);
     expect(find.text('Buat PIN baru'), findsNothing);
     expect(find.text('UNLOCKED_CONTENT'), findsNothing);
-    expect(find.text('FinTrack terkunci'), findsNothing);
+    expect(find.text('feinance terkunci'), findsNothing);
   });
 
   testWidgets('new PIN confirmation must match', (WidgetTester tester) async {
@@ -440,7 +440,7 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
 
-    expect(find.text('FinTrack terkunci'), findsOneWidget);
+    expect(find.text('feinance terkunci'), findsOneWidget);
     expect(find.text('UNLOCKED_CONTENT'), findsNothing);
   });
 
@@ -670,7 +670,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('FinTrack terkunci'), findsOneWidget);
+    expect(find.text('feinance terkunci'), findsOneWidget);
 
     final ProviderContainer container = ProviderScope.containerOf(
       tester.element(find.byType(AppLockGate)),
@@ -691,7 +691,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text('FinTrack terkunci'), findsOneWidget);
+    expect(find.text('feinance terkunci'), findsOneWidget);
     // The app content is offstage, so its widgets are not discoverable.
     expect(find.text('Dialog uji'), findsNothing);
 

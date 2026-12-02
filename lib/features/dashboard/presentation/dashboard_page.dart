@@ -70,7 +70,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
             physics: const AlwaysScrollableScrollPhysics(),
             children: <Widget>[
               TabPageHeader(
-                title: 'FinTrack',
+                title: 'feinance',
                 subtitle: 'Ringkasan keuangan kamu',
                 trailing: IconButton(
                   tooltip: hidden ? 'Tampilkan saldo' : 'Sembunyikan saldo',

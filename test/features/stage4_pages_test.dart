@@ -242,7 +242,7 @@ void main() {
     await tester.pumpWidget(host(overridesFor(), const DashboardPage()));
     await tester.pumpAndSettle();
 
-    expect(find.text('FinTrack'), findsOneWidget);
+    expect(find.text('feinance'), findsOneWidget);
     expect(find.text('Rp 500.000'), findsOneWidget);
     expect(find.text('Rp 200.000'), findsOneWidget);
     expect(find.text('Rp 75.000'), findsOneWidget);

@@ -1,6 +1,6 @@
 /// Static application metadata and limits.
 abstract final class AppConstants {
-  static const String appName = 'FinTrack';
+  static const String appName = 'feinance';
   static const String appTagline = 'Personal Finance Manager';
   static const String appVersion = '1.0.0';
 

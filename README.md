@@ -1,4 +1,4 @@
-# FinTrack — Personal Finance Manager
+# feinance — Personal Finance Manager
 
 Aplikasi Android pengelolaan keuangan pribadi yang berjalan **sepenuhnya offline**.
 Dibangun bertahap mengikuti spesifikasi pada `PROMPT.MD`.
@@ -54,7 +54,7 @@ flutter build apk --release
 - Form transaksi memakai tombol simpan yang menempel di bawah layar sehingga kolom catatan tidak lagi berdempetan dengan tombol.
 - Daftar transaksi dapat dicari berdasarkan catatan, nama kategori, nama akun, dan jenis transaksi, serta difilter per jenis dan per akun.
 - Halaman Backup menampilkan waktu backup terakhir yang berhasil dibuat.
-- Ikon peluncur adaptif (navy + batang emas), splash screen berwarna navy, dan label aplikasi **FinTrack** sudah dipasang.
+- Ikon peluncur adaptif dan splash screen memakai `logo.jpg`, dengan label aplikasi **feinance**.
 
 ## Struktur database
 

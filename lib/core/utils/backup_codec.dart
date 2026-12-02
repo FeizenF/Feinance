@@ -184,7 +184,7 @@ class BackupCodec {
       throw const FormatException('File backup bukan JSON yang valid.');
     }
     if (decoded is! Map<String, dynamic> || decoded['format'] != formatName) {
-      throw const FormatException('File ini bukan backup FinTrack.');
+      throw const FormatException('File ini bukan backup feinance.');
     }
     final Object? version = decoded['schemaVersion'];
     if (version is! int) {

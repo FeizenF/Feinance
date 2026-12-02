@@ -102,7 +102,7 @@ void main() {
   ) async {
     await pumpPhoneApp(tester);
 
-    expect(find.text('FinTrack'), findsOneWidget);
+    expect(find.text('feinance'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
     for (final String label in <String>[
       'Beranda',
