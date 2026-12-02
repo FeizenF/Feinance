@@ -99,7 +99,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
               ),
             ),
           ),
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: AppSpacing.sm),
           _ChipRow(
             children: <Widget>[
               _FilterChip(
@@ -115,7 +115,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                 ),
             ],
           ),
-          if ((accounts.value?.length ?? 0) > 1)
+          if ((accounts.value?.length ?? 0) > 1) ...<Widget>[
             _ChipRow(
               children: <Widget>[
                 _FilterChip(
@@ -132,6 +132,8 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                   ),
               ],
             ),
+          ],
+          const SizedBox(height: AppSpacing.xs),
           _ChipRow(
             children: <Widget>[
               for (final TransactionGrouping grouping
@@ -212,8 +214,7 @@ class _TransactionsPageState extends ConsumerState<TransactionsPage> {
                       _GroupSection(
                         group: group,
                         grouping: _grouping,
-                        collapsed:
-                            !forceOpen && _collapsed.contains(group.key),
+                        collapsed: !forceOpen && _collapsed.contains(group.key),
                         onToggle: () => _toggleGroup(group.key),
                         accountNames: accountNames,
                       ),
@@ -262,8 +263,7 @@ class _GroupSection extends StatelessWidget {
               child: _TransactionTile(
                 transaction: row,
                 accountName: accountNames[row.accountId] ?? 'Akun',
-                destinationName:
-                    accountNames[row.toAccountId] ?? 'Akun tujuan',
+                destinationName: accountNames[row.toAccountId] ?? 'Akun tujuan',
               ),
             ),
         const SizedBox(height: AppSpacing.md),
@@ -361,7 +361,8 @@ class _GroupHeader extends StatelessWidget {
                       icon: group.net >= 0
                           ? Icons.trending_up_rounded
                           : Icons.trending_down_rounded,
-                      label: '${group.net >= 0 ? '+' : '−'}'
+                      label:
+                          '${group.net >= 0 ? '+' : '−'}'
                           '${Formatters.currency(group.net.abs())}',
                       color: group.net >= 0
                           ? theme.colorScheme.primary
@@ -398,10 +399,8 @@ class _TotalChip extends StatelessWidget {
         const SizedBox(width: 3),
         Text(
           label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: color,
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: color, fontWeight: FontWeight.w600),
         ),
       ],
     );
