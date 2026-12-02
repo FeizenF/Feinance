@@ -60,18 +60,22 @@ class AppShell extends StatelessWidget {
                 top: AppSpacing.xl,
                 bottom: AppSpacing.lg,
               ),
-              child: ClipRRect(
-                borderRadius: AppRadius.smallAll,
-                child: Image.asset(
-                  'assets/logo.jpg',
-                  width: 44,
-                  height: 44,
-                  fit: BoxFit.contain,
+              child: Container(
+                width: 44,
+                height: 44,
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: AppRadius.smallAll,
                 ),
+                child: Image.asset('assets/Feinance.png', fit: BoxFit.contain),
               ),
             ),
             destinations: AppShellDestination.values
-                .map((AppShellDestination destination) => destination.railDestination)
+                .map(
+                  (AppShellDestination destination) =>
+                      destination.railDestination,
+                )
                 .toList(growable: false),
           ),
           const VerticalDivider(width: 1),
