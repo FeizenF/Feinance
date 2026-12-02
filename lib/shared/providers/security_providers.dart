@@ -16,23 +16,20 @@ final Provider<LocalAuthentication> localAuthenticationProvider =
 ///
 /// With `biometricOnly: false` Android and iOS also accept the device PIN,
 /// pattern or password, which is what the "lupa PIN" flow relies on.
-typedef DeviceAuthenticator =
-    Future<bool> Function({
-      required String localizedReason,
-      required bool biometricOnly,
-    });
+typedef DeviceAuthenticator = Future<bool> Function({
+  required String localizedReason,
+  required bool biometricOnly,
+});
 
 final Provider<DeviceAuthenticator> deviceAuthenticatorProvider =
     Provider<DeviceAuthenticator>((Ref ref) {
       final LocalAuthentication auth = ref.watch(localAuthenticationProvider);
-      return ({
-        required String localizedReason,
-        required bool biometricOnly,
-      }) => auth.authenticate(
-        localizedReason: localizedReason,
-        biometricOnly: biometricOnly,
-        persistAcrossBackgrounding: true,
-      );
+      return ({required String localizedReason, required bool biometricOnly}) =>
+          auth.authenticate(
+            localizedReason: localizedReason,
+            biometricOnly: biometricOnly,
+            persistAcrossBackgrounding: true,
+          );
     });
 
 /// Whether any non-empty PIN record exists in platform secure storage.
@@ -120,7 +117,7 @@ Future<bool> authenticateWithBiometrics(WidgetRef ref) async {
     return await ref
         .read(localAuthenticationProvider)
         .authenticate(
-          localizedReason: 'Autentikasi untuk membuka feinance.',
+          localizedReason: 'Autentikasi untuk membuka Feinance.',
           biometricOnly: true,
           persistAcrossBackgrounding: true,
         );
@@ -137,7 +134,7 @@ Future<bool> authenticateWithBiometrics(WidgetRef ref) async {
 Future<bool> authenticateWithDeviceCredentials(WidgetRef ref) async {
   try {
     return await ref.read(deviceAuthenticatorProvider)(
-      localizedReason: 'Verifikasi perangkat untuk membuat PIN baru feinance.',
+      localizedReason: 'Verifikasi perangkat untuk membuat PIN baru Feinance.',
       biometricOnly: false,
     );
   } on Object {

@@ -273,9 +273,8 @@ class _AppLockGateState extends ConsumerState<AppLockGate>
     setState(() => _stage = _LockStage.unlock);
     ref.read(appLockControllerProvider.notifier).reset();
     if (cleanupWarning != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(cleanupWarning)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(cleanupWarning)));
     }
   }
 
@@ -419,7 +418,9 @@ class _PinRecoveryScreenState extends State<_PinRecoveryScreen> {
           const SizedBox(height: AppSpacing.lg),
           if (!_confirming) ...<Widget>[
             FilledButton.icon(
-              onPressed: _busy ? null : () => setState(() => _confirming = true),
+              onPressed: _busy
+                  ? null
+                  : () => setState(() => _confirming = true),
               icon: const Icon(Icons.delete_outline_rounded),
               label: const Text('Pulihkan akses dengan menghapus data lokal'),
             ),
@@ -435,7 +436,9 @@ class _PinRecoveryScreenState extends State<_PinRecoveryScreen> {
           ] else ...<Widget>[
             _ResetConfirmPanel(
               busy: _busy,
-              onCancel: _busy ? null : () => setState(() => _confirming = false),
+              onCancel: _busy
+                  ? null
+                  : () => setState(() => _confirming = false),
               onConfirm: _confirmReset,
             ),
           ],
@@ -665,7 +668,7 @@ class _LockScreenState extends State<_LockScreen> {
           _LockBadge(icon: Icons.lock_rounded, compact: compact),
           SizedBox(height: compact ? AppSpacing.md : AppSpacing.lg),
           Text(
-            'feinance terkunci',
+            'Feinance terkunci',
             textAlign: TextAlign.center,
             style: theme.textTheme.headlineSmall,
           ),
@@ -826,19 +829,55 @@ class _Keypad extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<List<Widget>> rows = <List<Widget>>[
       <Widget>[
-        _KeypadKey.digit('1', compact: compact, onTap: enabled ? onDigit : null),
-        _KeypadKey.digit('2', compact: compact, onTap: enabled ? onDigit : null),
-        _KeypadKey.digit('3', compact: compact, onTap: enabled ? onDigit : null),
+        _KeypadKey.digit(
+          '1',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
+        _KeypadKey.digit(
+          '2',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
+        _KeypadKey.digit(
+          '3',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
       ],
       <Widget>[
-        _KeypadKey.digit('4', compact: compact, onTap: enabled ? onDigit : null),
-        _KeypadKey.digit('5', compact: compact, onTap: enabled ? onDigit : null),
-        _KeypadKey.digit('6', compact: compact, onTap: enabled ? onDigit : null),
+        _KeypadKey.digit(
+          '4',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
+        _KeypadKey.digit(
+          '5',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
+        _KeypadKey.digit(
+          '6',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
       ],
       <Widget>[
-        _KeypadKey.digit('7', compact: compact, onTap: enabled ? onDigit : null),
-        _KeypadKey.digit('8', compact: compact, onTap: enabled ? onDigit : null),
-        _KeypadKey.digit('9', compact: compact, onTap: enabled ? onDigit : null),
+        _KeypadKey.digit(
+          '7',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
+        _KeypadKey.digit(
+          '8',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
+        _KeypadKey.digit(
+          '9',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
       ],
       <Widget>[
         if (showBiometric)
@@ -850,7 +889,11 @@ class _Keypad extends StatelessWidget {
           )
         else
           const SizedBox.shrink(),
-        _KeypadKey.digit('0', compact: compact, onTap: enabled ? onDigit : null),
+        _KeypadKey.digit(
+          '0',
+          compact: compact,
+          onTap: enabled ? onDigit : null,
+        ),
         _KeypadKey(
           compact: compact,
           semanticLabel: 'Hapus digit',
@@ -889,10 +932,7 @@ class _KeypadKey extends StatelessWidget {
     this.compact = false,
   }) : semanticLabel = null,
        onTap = onTap == null ? null : (() => onTap(digit)),
-       child = Text(
-         digit,
-         style: TextStyle(fontSize: compact ? 20 : 22),
-       );
+       child = Text(digit, style: TextStyle(fontSize: compact ? 20 : 22));
 
   const _KeypadKey({
     required this.semanticLabel,

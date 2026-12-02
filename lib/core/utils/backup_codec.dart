@@ -57,7 +57,8 @@ class BackupCodec {
     'shopping_items',
   ];
 
-  static const int _iterations = 210000;  static const int _saltLength = 16;
+  static const int _iterations = 210000;
+  static const int _saltLength = 16;
   static const int _nonceLength = 12;
   static const int _tagLength = 16;
   static const int _maxBackupBytes = 20 * 1024 * 1024;
@@ -184,7 +185,7 @@ class BackupCodec {
       throw const FormatException('File backup bukan JSON yang valid.');
     }
     if (decoded is! Map<String, dynamic> || decoded['format'] != formatName) {
-      throw const FormatException('File ini bukan backup feinance.');
+      throw const FormatException('File ini bukan backup Feinance.');
     }
     final Object? version = decoded['schemaVersion'];
     if (version is! int) {

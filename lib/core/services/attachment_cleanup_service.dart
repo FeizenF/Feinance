@@ -16,7 +16,7 @@ class AttachmentCleanupResult {
   bool get hasFailures => failedPaths.isNotEmpty;
 }
 
-/// Deletes every regular file directly inside feinance's private attachment
+/// Deletes every regular file directly inside Feinance's private attachment
 /// folder. Subdirectories, links, and everything outside that folder are left
 /// untouched, so a hostile or stale path can never widen the deletion scope.
 class AttachmentCleanupService {
@@ -50,8 +50,9 @@ class AttachmentCleanupService {
 
     final List<String> failedPaths = <String>[];
     int deletedCount = 0;
-    await for (final FileSystemEntity entity
-        in Directory(attachmentDirectoryPath).list(followLinks: false)) {
+    await for (final FileSystemEntity entity in Directory(
+      attachmentDirectoryPath,
+    ).list(followLinks: false)) {
       if (entity is! File) continue;
       try {
         await _deleteFile(entity);

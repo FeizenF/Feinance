@@ -126,9 +126,7 @@ Future<AppDatabase> _seededDatabase({String? attachmentPath}) async {
   )..where((row) => row.name.equals('Makanan'))).getSingle()).id;
   final int accountId = await database
       .into(database.accounts)
-      .insert(
-        AccountsCompanion.insert(name: 'Dompet', type: AccountType.cash),
-      );
+      .insert(AccountsCompanion.insert(name: 'Dompet', type: AccountType.cash));
   await database
       .into(database.transactions)
       .insert(
@@ -158,7 +156,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('UNLOCKED_CONTENT'), findsOneWidget);
-    expect(find.text('feinance terkunci'), findsNothing);
+    expect(find.text('Feinance terkunci'), findsNothing);
   });
 
   testWidgets('AppLockGate blocks with lock screen and unlocks on valid PIN', (
@@ -173,14 +171,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('feinance terkunci'), findsOneWidget);
+    expect(find.text('Feinance terkunci'), findsOneWidget);
     expect(find.text('UNLOCKED_CONTENT'), findsNothing);
     expect(find.byIcon(Icons.fingerprint_rounded), findsNothing);
 
     await _enterPin(tester, '1234');
 
     expect(find.text('UNLOCKED_CONTENT'), findsOneWidget);
-    expect(find.text('feinance terkunci'), findsNothing);
+    expect(find.text('Feinance terkunci'), findsNothing);
   });
 
   testWidgets('AppLockGate rejects invalid PIN and stays locked', (
@@ -264,11 +262,10 @@ void main() {
         repository: _FakeSecurityRepository(initialPin: '1234'),
         pinEnabled: true,
         biometricEnabled: false,
-        deviceAuth:
-            ({
-              required String localizedReason,
-              required bool biometricOnly,
-            }) async => false,
+        deviceAuth: ({
+          required String localizedReason,
+          required bool biometricOnly,
+        }) async => false,
       ),
     );
     await tester.pumpAndSettle();
@@ -281,7 +278,7 @@ void main() {
     expect(find.textContaining('Verifikasi perangkat gagal'), findsOneWidget);
     expect(find.text('Buat PIN baru'), findsNothing);
     expect(find.text('UNLOCKED_CONTENT'), findsNothing);
-    expect(find.text('feinance terkunci'), findsNothing);
+    expect(find.text('Feinance terkunci'), findsNothing);
   });
 
   testWidgets('new PIN confirmation must match', (WidgetTester tester) async {
@@ -290,11 +287,10 @@ void main() {
         repository: _FakeSecurityRepository(initialPin: '1234'),
         pinEnabled: true,
         biometricEnabled: false,
-        deviceAuth:
-            ({
-              required String localizedReason,
-              required bool biometricOnly,
-            }) async => true,
+        deviceAuth: ({
+          required String localizedReason,
+          required bool biometricOnly,
+        }) async => true,
       ),
     );
     await tester.pumpAndSettle();
@@ -440,7 +436,7 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
 
-    expect(find.text('feinance terkunci'), findsOneWidget);
+    expect(find.text('Feinance terkunci'), findsOneWidget);
     expect(find.text('UNLOCKED_CONTENT'), findsNothing);
   });
 
@@ -561,10 +557,7 @@ void main() {
     expect(find.text('UNLOCKED_CONTENT'), findsOneWidget);
     expect(await database.countRows(database.accounts), 0);
     expect(cleanupService.cleanupCalls, 1);
-    expect(
-      find.textContaining('penghapusan lampiran gagal'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('penghapusan lampiran gagal'), findsOneWidget);
   });
 
   testWidgets('failed attachment deletion warns but completes reset', (
@@ -600,10 +593,7 @@ void main() {
 
     expect(find.text('UNLOCKED_CONTENT'), findsOneWidget);
     expect(await database.countRows(database.accounts), 0);
-    expect(
-      find.textContaining('1 lampiran gagal'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('1 lampiran gagal'), findsOneWidget);
   });
 
   testWidgets(
@@ -626,9 +616,7 @@ void main() {
             attachmentCleanupServiceProvider.overrideWithValue(cleanupService),
           ],
           child: const MaterialApp(
-            home: Scaffold(
-              body: AppLockGate(child: Text('UNLOCKED_CONTENT')),
-            ),
+            home: Scaffold(body: AppLockGate(child: Text('UNLOCKED_CONTENT'))),
           ),
         ),
       );
@@ -650,58 +638,59 @@ void main() {
     },
   );
 
-  testWidgets('locking hides routes and open dialogs without tearing them down', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          securityRepositoryProvider.overrideWithValue(
-            _FakeSecurityRepository(initialPin: '1234'),
+  testWidgets(
+    'locking hides routes and open dialogs without tearing them down',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            securityRepositoryProvider.overrideWithValue(
+              _FakeSecurityRepository(initialPin: '1234'),
+            ),
+            pinProtectionEnabledProvider.overrideWith((_) async => true),
+            biometricProtectionEnabledProvider.overrideWith((_) async => false),
+          ],
+          child: MaterialApp(
+            builder: (BuildContext context, Widget? child) =>
+                AppLockGate(child: child ?? const SizedBox.shrink()),
+            home: const _RouteStateProbe(),
           ),
-          pinProtectionEnabledProvider.overrideWith((_) async => true),
-          biometricProtectionEnabledProvider.overrideWith((_) async => false),
-        ],
-        child: MaterialApp(
-          builder: (BuildContext context, Widget? child) =>
-              AppLockGate(child: child ?? const SizedBox.shrink()),
-          home: const _RouteStateProbe(),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('feinance terkunci'), findsOneWidget);
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Feinance terkunci'), findsOneWidget);
 
-    final ProviderContainer container = ProviderScope.containerOf(
-      tester.element(find.byType(AppLockGate)),
-    );
-    container.read(appLockControllerProvider.notifier).unlock();
-    await tester.pumpAndSettle();
+      final ProviderContainer container = ProviderScope.containerOf(
+        tester.element(find.byType(AppLockGate)),
+      );
+      container.read(appLockControllerProvider.notifier).unlock();
+      await tester.pumpAndSettle();
 
-    // Route state is populated before the lock happens.
-    await tester.tap(find.text('Tambah'));
-    await tester.pumpAndSettle();
-    expect(find.text('Nilai: 1'), findsOneWidget);
+      // Route state is populated before the lock happens.
+      await tester.tap(find.text('Tambah'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nilai: 1'), findsOneWidget);
 
-    await tester.tap(find.text('Buka dialog'));
-    await tester.pumpAndSettle();
-    expect(find.text('Dialog uji'), findsOneWidget);
+      await tester.tap(find.text('Buka dialog'));
+      await tester.pumpAndSettle();
+      expect(find.text('Dialog uji'), findsOneWidget);
 
-    container.read(appLockControllerProvider.notifier).lock();
-    await tester.pumpAndSettle();
+      container.read(appLockControllerProvider.notifier).lock();
+      await tester.pumpAndSettle();
 
-    expect(tester.takeException(), isNull);
-    expect(find.text('feinance terkunci'), findsOneWidget);
-    // The app content is offstage, so its widgets are not discoverable.
-    expect(find.text('Dialog uji'), findsNothing);
+      expect(tester.takeException(), isNull);
+      expect(find.text('Feinance terkunci'), findsOneWidget);
+      // The app content is offstage, so its widgets are not discoverable.
+      expect(find.text('Dialog uji'), findsNothing);
 
-    await _enterPin(tester, '1234');
+      await _enterPin(tester, '1234');
 
-    expect(tester.takeException(), isNull);
-    // Both the counter state and the still-open dialog survived the lock.
-    expect(find.text('Nilai: 1'), findsOneWidget);
-    expect(find.text('Dialog uji'), findsOneWidget);
-  });
+      expect(tester.takeException(), isNull);
+      // Both the counter state and the still-open dialog survived the lock.
+      expect(find.text('Nilai: 1'), findsOneWidget);
+      expect(find.text('Dialog uji'), findsOneWidget);
+    },
+  );
 }
 
 class _RouteStateProbe extends StatefulWidget {
