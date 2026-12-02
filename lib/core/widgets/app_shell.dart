@@ -60,17 +60,13 @@ class AppShell extends StatelessWidget {
                 top: AppSpacing.xl,
                 bottom: AppSpacing.lg,
               ),
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: AppColors.navy,
-                  borderRadius: AppRadius.smallAll,
-                ),
-                child: const Icon(
-                  Icons.account_balance_wallet_rounded,
-                  color: AppColors.gold,
-                  size: 23,
+              child: ClipRRect(
+                borderRadius: AppRadius.smallAll,
+                child: Image.asset(
+                  'assets/logo.jpg',
+                  width: 44,
+                  height: 44,
+                  fit: BoxFit.contain,
                 ),
               ),
             ),
