@@ -2,5 +2,5 @@
 <resources>
     <!-- Brand surfaces used by the launch screen and adaptive launcher icon. -->
     <color name="splash_background">#0F4748</color>
-    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="ic_launcher_background">#0F4748</color>
 </resources>

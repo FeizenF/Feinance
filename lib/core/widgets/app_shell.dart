@@ -60,15 +60,14 @@ class AppShell extends StatelessWidget {
                 top: AppSpacing.xl,
                 bottom: AppSpacing.lg,
               ),
-              child: Container(
-                width: 44,
-                height: 44,
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: AppRadius.smallAll,
+              child: ClipRRect(
+                borderRadius: AppRadius.smallAll,
+                child: Image.asset(
+                  'assets/Feinance.png',
+                  width: 44,
+                  height: 44,
+                  fit: BoxFit.cover,
                 ),
-                child: Image.asset('assets/Feinance.png', fit: BoxFit.contain),
               ),
             ),
             destinations: AppShellDestination.values
