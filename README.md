@@ -85,10 +85,11 @@ Aturan integritas dijaga di level database: kategori harus sesuai jenis transaks
 ```bash
 flutter clean
 flutter pub get
-flutter build apk --release                 # APK universal (~64 MB)
-flutter build apk --release --split-per-abi # APK lebih kecil per arsitektur
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols
 flutter build appbundle --release           # AAB untuk distribusi Play Store
 ```
+
+APK per arsitektur jauh lebih kecil daripada APK universal: `arm64-v8a` sekitar 21.6 MB, `armeabi-v7a` 19.2 MB, `x86_64` 23 MB. Pakai APK sesuai arsitektur HP (hampir semua HP modern `arm64-v8a`). Jangan pasang `app-debug.apk` (sekitar 170 MB) karena itu build debug dan ukurannya jauh lebih besar. Ukuran terpasang di HP tetap lebih besar dari ukuran APK karena Android mengekstrak library native dan mengompilasi kode saat instalasi.
 
 Hasil build berada di `build/app/outputs/flutter-apk/` (APK) atau `build/app/outputs/bundle/release/` (AAB). Proyek ini memakai konfigurasi signing bawaan Flutter (debug key) karena hanya untuk pemakaian pribadi; untuk distribusi publik, buat keystore release dan konfigurasikan `signingConfigs` di `android/app/build.gradle.kts`.
 
@@ -133,7 +134,7 @@ test/         # unit, repository, widget tests
 - Backup dapat dienkripsi dengan AES-256-GCM; kunci diturunkan melalui PBKDF2-HMAC-SHA256. Password tidak disimpan. Simpan password secara terpisah: kehilangan password membuat backup terenkripsi tidak dapat dipulihkan.
 - CSV transaksi memakai UTF-8 BOM, CRLF, semua field di-quote, dan prefiks aman terhadap spreadsheet formula injection.
 - PIN opsional 4–8 digit disimpan sebagai salted PBKDF2 hash di `flutter_secure_storage`. Biometrik opsional memakai `local_auth`; auto-lock tersedia saat kembali dari latar belakang. Jika status keamanan lokal gagal dibaca, aplikasi tetap terkunci dan menyediakan retry.
-- Verifikasi: `flutter test` lulus (183 tes); `flutter analyze --no-pub` tanpa warning/error (4 info lint `prefer_initializing_formals`); `flutter build apk --release` berhasil menghasilkan APK 63.9 MB. Android memakai `FLAG_SECURE` untuk mencegah screenshot dan pratinjau task switcher.
+- Verifikasi: `flutter test` lulus (223 tes); `flutter analyze --no-pub` tanpa warning/error (4 info lint `prefer_initializing_formals`); `flutter build apk --release` berhasil menghasilkan APK universal 64.5 MB dan APK per arsitektur 19–23 MB. Android memakai `FLAG_SECURE` untuk mencegah screenshot dan pratinjau task switcher.
 - Pembatasan percobaan PIN belum diterapkan; PIN minimum 4 digit, jadi jangan anggap app lock sebagai perlindungan terhadap penyerang dengan akses perangkat fisik.
 - Attachment transaksi menyimpan path lokal, bukan isi file. File attachment tidak termasuk backup dan dapat hilang saat pindah perangkat atau instal ulang.
 - Pemulihan PIN menghapus seluruh file reguler di folder privat `attachments` aplikasi; subfolder, link, dan file di luar folder itu tidak disentuh. Jika PIN gagal dihapus, reset dibatalkan tanpa mengubah data lokal. Bila sebagian lampiran gagal dihapus setelah reset, aplikasi menampilkan peringatan.

@@ -16,7 +16,7 @@ class AttachmentCleanupResult {
   bool get hasFailures => failedPaths.isNotEmpty;
 }
 
-/// Deletes every regular file directly inside FinTrack's private attachment
+/// Deletes every regular file directly inside feinance's private attachment
 /// folder. Subdirectories, links, and everything outside that folder are left
 /// untouched, so a hostile or stale path can never widen the deletion scope.
 class AttachmentCleanupService {

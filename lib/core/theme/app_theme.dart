@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
 
-/// Builds the light and dark Material 3 themes for FinTrack.
+/// Builds the light and dark Material 3 themes for feinance.
 abstract final class AppTheme {
   static ThemeData light() => _build(Brightness.light);
 

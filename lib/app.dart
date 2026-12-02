@@ -8,8 +8,8 @@ import 'core/security/app_lock_gate.dart';
 import 'core/theme/app_theme.dart';
 import 'shared/providers/theme_mode_provider.dart';
 
-class FinTrackApp extends ConsumerWidget {
-  const FinTrackApp({super.key});
+class FeinanceApp extends ConsumerWidget {
+  const FeinanceApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

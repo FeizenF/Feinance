@@ -16,7 +16,7 @@ Future<void> main() async {
           () => ThemeModeController(initial: initialThemeMode),
         ),
       ],
-      child: const FinTrackApp(),
+      child: const FeinanceApp(),
     ),
   );
 }

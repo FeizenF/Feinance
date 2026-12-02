@@ -58,7 +58,7 @@ class _BackupPageState extends ConsumerState<BackupPage> {
     final DateTime now = DateTime.now();
     final Uint8List bytes = Uint8List.fromList(utf8.encode(contents));
     final Uri? saved = await FilePicker.saveFile(
-      fileName: 'fintrack-backup-${_stamp(now)}.json',
+      fileName: 'feinance-backup-${_stamp(now)}.json',
       bytes: bytes,
       mimeType: 'application/json',
       dialogTitle: 'Simpan backup feinance',
@@ -258,7 +258,7 @@ class _BackupPageState extends ConsumerState<BackupPage> {
         })
         .toList(growable: false);
     final Uri? saved = await FilePicker.saveFile(
-      fileName: 'fintrack-transaksi-${_stamp(DateTime.now())}.csv',
+      fileName: 'feinance-transaksi-${_stamp(DateTime.now())}.csv',
       bytes: Uint8List.fromList(CsvExporter.encode(exportRows)),
       mimeType: 'text/csv',
       dialogTitle: 'Ekspor transaksi CSV',

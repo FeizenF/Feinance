@@ -80,7 +80,7 @@ Widget scopedApp() {
         const AsyncData<List<ReportAccountBalance>>(<ReportAccountBalance>[]),
       ),
     ],
-    child: const FinTrackApp(),
+    child: const FeinanceApp(),
   );
 }
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Central palette for FinTrack.
+/// Central palette for feinance.
 ///
 /// The palette is intentionally small: a deep navy surface family, a single
 /// gold accent, and two semantic colors (income / expense).
