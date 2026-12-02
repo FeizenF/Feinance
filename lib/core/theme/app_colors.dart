@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 
-/// Central palette for feinance.
+/// Central palette for Feinance.
 ///
-/// The palette is intentionally small: a deep navy surface family, a single
-/// gold accent, and two semantic colors (income / expense).
+/// Brand colors are sampled from the logo: deep teal `#0F4748` and mid teal
+/// `#126C6D`, with a soft teal for dark surfaces.
 abstract final class AppColors {
   // Brand
-  static const Color navy = Color(0xFF14213D);
-  static const Color navyDeep = Color(0xFF0D1730);
-  static const Color gold = Color(0xFFD4AF37);
-  static const Color goldSoft = Color(0xFFE8CC6E);
+  static const Color brand = Color(0xFF0F4748);
+  static const Color brandDeep = Color(0xFF082D2E);
+  static const Color accent = Color(0xFF126C6D);
+  static const Color accentSoft = Color(0xFF6FD0CB);
 
   // Surfaces
-  static const Color lightBackground = Color(0xFFF7F8FA);
+  static const Color lightBackground = Color(0xFFF3F8F7);
   static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color darkBackground = Color(0xFF101827);
-  static const Color darkSurface = Color(0xFF182132);
+  static const Color darkBackground = Color(0xFF0B1D1E);
+  static const Color darkSurface = Color(0xFF122A2B);
 
   // Semantic
   static const Color income = Color(0xFF12855A);
@@ -26,10 +26,10 @@ abstract final class AppColors {
   static const Color warningDark = Color(0xFFF0B429);
 
   // Neutral
-  static const Color lightBorder = Color(0xFFE4E7EC);
-  static const Color darkBorder = Color(0xFF2A3448);
-  static const Color lightMutedText = Color(0xFF5B6472);
-  static const Color darkMutedText = Color(0xFF9AA5B8);
+  static const Color lightBorder = Color(0xFFDCE8E6);
+  static const Color darkBorder = Color(0xFF244343);
+  static const Color lightMutedText = Color(0xFF5A6E6D);
+  static const Color darkMutedText = Color(0xFF9BB5B3);
 
   static Color incomeOf(Brightness brightness) =>
       brightness == Brightness.dark ? incomeDark : income;

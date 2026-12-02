@@ -70,7 +70,7 @@ class _DashboardPageState extends ConsumerState<DashboardPage> {
             physics: const AlwaysScrollableScrollPhysics(),
             children: <Widget>[
               TabPageHeader(
-                title: 'feinance',
+                title: 'Feinance',
                 subtitle: 'Ringkasan keuangan kamu',
                 trailing: IconButton(
                   tooltip: hidden ? 'Tampilkan saldo' : 'Sembunyikan saldo',
@@ -267,8 +267,8 @@ class _WalletCard extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final int accounts = wallet.value?.accounts.length ?? 0;
     return AppCard(
-      backgroundColor: AppColors.navy,
-      borderColor: AppColors.navyDeep,
+      backgroundColor: AppColors.brand,
+      borderColor: AppColors.brandDeep,
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,7 +276,7 @@ class _WalletCard extends StatelessWidget {
           Text(
             'Saldo dompet',
             style: theme.textTheme.bodySmall?.copyWith(
-              color: AppColors.goldSoft,
+              color: AppColors.accentSoft,
             ),
           ),
           const SizedBox(height: AppSpacing.xs),

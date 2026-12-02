@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'app_colors.dart';
 
-/// Builds the light and dark Material 3 themes for feinance.
+/// Builds the light and dark Material 3 themes for Feinance.
 abstract final class AppTheme {
   static ThemeData light() => _build(Brightness.light);
 
@@ -14,41 +14,51 @@ abstract final class AppTheme {
 
     final ColorScheme scheme = ColorScheme(
       brightness: brightness,
-      primary: isDark ? AppColors.goldSoft : AppColors.navy,
-      onPrimary: isDark ? AppColors.navyDeep : Colors.white,
-      primaryContainer: isDark ? const Color(0xFF243354) : const Color(0xFFE6EAF3),
-      onPrimaryContainer: isDark ? AppColors.goldSoft : AppColors.navy,
-      secondary: AppColors.gold,
-      onSecondary: AppColors.navyDeep,
-      secondaryContainer: isDark ? const Color(0xFF3A3218) : const Color(0xFFF6EDD2),
-      onSecondaryContainer: isDark ? AppColors.goldSoft : const Color(0xFF6B5416),
+      primary: isDark ? AppColors.accentSoft : AppColors.brand,
+      onPrimary: isDark ? AppColors.brandDeep : Colors.white,
+      primaryContainer: isDark
+          ? const Color(0xFF1A3D3E)
+          : const Color(0xFFDCEDEC),
+      onPrimaryContainer: isDark ? AppColors.accentSoft : AppColors.brand,
+      secondary: AppColors.accent,
+      onSecondary: AppColors.brandDeep,
+      secondaryContainer: isDark
+          ? const Color(0xFF143839)
+          : const Color(0xFFDDEFEF),
+      onSecondaryContainer: isDark
+          ? AppColors.accentSoft
+          : const Color(0xFF0B4C4D),
       tertiary: isDark ? AppColors.incomeDark : AppColors.income,
-      onTertiary: isDark ? AppColors.navyDeep : Colors.white,
+      onTertiary: isDark ? AppColors.brandDeep : Colors.white,
       error: isDark ? AppColors.expenseDark : AppColors.expense,
-      onError: isDark ? AppColors.navyDeep : Colors.white,
+      onError: isDark ? AppColors.brandDeep : Colors.white,
       surface: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-      onSurface: isDark ? const Color(0xFFE8ECF4) : const Color(0xFF1B2431),
-      onSurfaceVariant:
-          isDark ? AppColors.darkMutedText : AppColors.lightMutedText,
+      onSurface: isDark ? const Color(0xFFE4F1F0) : const Color(0xFF16302F),
+      onSurfaceVariant: isDark
+          ? AppColors.darkMutedText
+          : AppColors.lightMutedText,
       outline: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-      outlineVariant:
-          isDark ? const Color(0xFF212B3E) : const Color(0xFFEDEFF3),
-      surfaceContainerLowest:
-          isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      outlineVariant: isDark
+          ? const Color(0xFF1B3536)
+          : const Color(0xFFE7F0EF),
+      surfaceContainerLowest: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       surfaceContainerLow: isDark ? AppColors.darkSurface : Colors.white,
-      surfaceContainer: isDark ? const Color(0xFF1D2739) : const Color(0xFFF2F4F7),
-      surfaceContainerHigh:
-          isDark ? const Color(0xFF233046) : const Color(0xFFEDF0F5),
-      surfaceContainerHighest:
-          isDark ? const Color(0xFF2A3752) : const Color(0xFFE7EAEF),
+      surfaceContainer: isDark
+          ? const Color(0xFF17302F)
+          : const Color(0xFFEDF5F4),
+      surfaceContainerHigh: isDark
+          ? const Color(0xFF1E3B3C)
+          : const Color(0xFFE4EFEE),
+      surfaceContainerHighest: isDark
+          ? const Color(0xFF26494A)
+          : const Color(0xFFDCEAE8),
     );
 
     final TextTheme base = Typography.material2021(
       platform: TargetPlatform.android,
-    ).black.apply(
-      bodyColor: scheme.onSurface,
-      displayColor: scheme.onSurface,
-    );
+    ).black.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
 
     final TextTheme textTheme = base.copyWith(
       displaySmall: base.displaySmall?.copyWith(
@@ -93,8 +103,9 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge,
-        systemOverlayStyle:
-            isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        systemOverlayStyle: isDark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
       ),
       cardTheme: CardThemeData(
         color: surface,
@@ -113,7 +124,7 @@ abstract final class AppTheme {
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: surface,
-        selectedItemColor: isDark ? AppColors.goldSoft : AppColors.navy,
+        selectedItemColor: isDark ? AppColors.accentSoft : AppColors.brand,
         unselectedItemColor: scheme.onSurfaceVariant,
         showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
@@ -123,8 +134,8 @@ abstract final class AppTheme {
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
         indicatorColor: isDark
-            ? AppColors.gold.withValues(alpha: 0.18)
-            : AppColors.navy.withValues(alpha: 0.08),
+            ? AppColors.accent.withValues(alpha: 0.18)
+            : AppColors.brand.withValues(alpha: 0.08),
         elevation: 0,
         // Keep room for a single-line label under the icon: a squeezed bar
         // wrapped the longest label onto a second, clipped line.
@@ -143,7 +154,7 @@ abstract final class AppTheme {
             letterSpacing: 0,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             color: selected
-                ? (isDark ? AppColors.goldSoft : AppColors.navy)
+                ? (isDark ? AppColors.accentSoft : AppColors.brand)
                 : scheme.onSurfaceVariant,
           );
         }),
@@ -152,14 +163,14 @@ abstract final class AppTheme {
           return IconThemeData(
             size: 24,
             color: selected
-                ? (isDark ? AppColors.goldSoft : AppColors.navy)
+                ? (isDark ? AppColors.accentSoft : AppColors.brand)
                 : scheme.onSurfaceVariant,
           );
         }),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: isDark ? const Color(0xFF1B2537) : Colors.white,
+        fillColor: isDark ? const Color(0xFF16302F) : Colors.white,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.lg,
@@ -181,7 +192,7 @@ abstract final class AppTheme {
         focusedBorder: OutlineInputBorder(
           borderRadius: AppRadius.smallAll,
           borderSide: BorderSide(
-            color: isDark ? AppColors.goldSoft : AppColors.navy,
+            color: isDark ? AppColors.accentSoft : AppColors.brand,
             width: 1.6,
           ),
         ),
@@ -197,45 +208,39 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
-          backgroundColor: isDark ? AppColors.gold : AppColors.navy,
-          foregroundColor: isDark ? AppColors.navyDeep : Colors.white,
+          backgroundColor: isDark ? AppColors.accentSoft : AppColors.brand,
+          foregroundColor: isDark ? AppColors.brandDeep : Colors.white,
           textStyle: textTheme.labelLarge?.copyWith(fontSize: 15),
-          shape: const RoundedRectangleBorder(
-            borderRadius: AppRadius.smallAll,
-          ),
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.smallAll),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
-          foregroundColor: isDark ? AppColors.goldSoft : AppColors.navy,
+          foregroundColor: isDark ? AppColors.accentSoft : AppColors.brand,
           side: BorderSide(color: scheme.outline),
           textStyle: textTheme.labelLarge?.copyWith(fontSize: 15),
-          shape: const RoundedRectangleBorder(
-            borderRadius: AppRadius.smallAll,
-          ),
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.smallAll),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: isDark ? AppColors.goldSoft : AppColors.navy,
+          foregroundColor: isDark ? AppColors.accentSoft : AppColors.brand,
           textStyle: textTheme.labelLarge,
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: isDark ? AppColors.gold : AppColors.navy,
-        foregroundColor: isDark ? AppColors.navyDeep : Colors.white,
+        backgroundColor: isDark ? AppColors.accent : AppColors.brand,
+        foregroundColor: isDark ? AppColors.brandDeep : Colors.white,
         elevation: 2,
         highlightElevation: 4,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadius.mediumAll,
-        ),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.mediumAll),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: scheme.surfaceContainerHigh,
         selectedColor: isDark
-            ? AppColors.gold.withValues(alpha: 0.2)
-            : AppColors.navy.withValues(alpha: 0.08),
+            ? AppColors.accent.withValues(alpha: 0.2)
+            : AppColors.brand.withValues(alpha: 0.08),
         side: BorderSide(color: scheme.outlineVariant),
         labelStyle: textTheme.labelMedium,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -246,9 +251,7 @@ abstract final class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadius.mediumAll,
-        ),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.mediumAll),
         titleTextStyle: textTheme.titleLarge,
         contentTextStyle: textTheme.bodyMedium,
       ),
@@ -262,11 +265,9 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: isDark ? const Color(0xFF2A3752) : AppColors.navy,
+        backgroundColor: isDark ? const Color(0xFF26494A) : AppColors.brand,
         contentTextStyle: textTheme.bodyMedium?.copyWith(color: Colors.white),
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadius.smallAll,
-        ),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.smallAll),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
@@ -282,18 +283,17 @@ abstract final class AppTheme {
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.xs,
         ),
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadius.smallAll,
-        ),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.smallAll),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: isDark ? AppColors.gold : AppColors.navy,
+        color: isDark ? AppColors.accentSoft : AppColors.brand,
         linearTrackColor: scheme.surfaceContainerHigh,
         linearMinHeight: 6,
       ),
       // Keeps the pressed/selected visual consistent for cards.
-      splashColor: (isDark ? AppColors.gold : AppColors.navy)
-          .withValues(alpha: 0.06),
+      splashColor: (isDark ? AppColors.accent : AppColors.brand).withValues(
+        alpha: 0.06,
+      ),
       highlightColor: Colors.transparent,
     );
   }

@@ -60,7 +60,7 @@ class FeaturePlaceholderPage extends StatelessWidget {
                 const SizedBox(height: AppSpacing.lg),
                 DecoratedBox(
                   decoration: BoxDecoration(
-                    color: AppColors.gold.withValues(alpha: 0.14),
+                    color: AppColors.accent.withValues(alpha: 0.14),
                     borderRadius: AppRadius.smallAll,
                   ),
                   child: Padding(
@@ -72,8 +72,8 @@ class FeaturePlaceholderPage extends StatelessWidget {
                       'Dibangun pada Tahap $stage',
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: theme.brightness == Brightness.dark
-                            ? AppColors.goldSoft
-                            : AppColors.navy,
+                            ? AppColors.accentSoft
+                            : AppColors.brand,
                       ),
                     ),
                   ),
