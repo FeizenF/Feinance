@@ -24,6 +24,13 @@ class TabPageHeader extends StatelessWidget {
     );
     final double titleHeight =
         (titleStyle?.fontSize ?? 24) * (titleStyle?.height ?? 1.25);
+    final TextStyle? subtitleStyle = theme.textTheme.bodySmall?.copyWith(
+      height: 1.3,
+    );
+    final double subtitleHeight = subtitle == null
+        ? 0
+        : (subtitleStyle?.fontSize ?? 12) * (subtitleStyle?.height ?? 1.3);
+    final double contentHeight = titleHeight + subtitleHeight;
     return Padding(
       // Compact top padding: every tab page (Beranda, Transaksi, Anggaran,
       // Laporan, Setelan) starts its title on the same line, close to the top.
@@ -33,41 +40,43 @@ class TabPageHeader extends StatelessWidget {
         AppSpacing.lg,
         AppSpacing.sm,
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                SizedBox(
-                  height: titleHeight,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      title,
-                      style: titleStyle,
+      child: SizedBox(
+        height: contentHeight,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  SizedBox(
+                    height: titleHeight,
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        title,
+                        style: titleStyle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                  if (subtitle case final String text)
+                    Text(
+                      text,
+                      style: subtitleStyle?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                ),
-                if (subtitle case final String text)
-                  Text(
-                    text,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                      height: 1.3,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
-          ?trailing,
-        ],
+            ?trailing,
+          ],
+        ),
       ),
     );
   }
