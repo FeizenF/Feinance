@@ -56,6 +56,13 @@ flutter build apk --release
 - Halaman Backup menampilkan waktu backup terakhir yang berhasil dibuat.
 - Ikon peluncur adaptif dan splash screen memakai `assets/Feinance.png`, dengan label aplikasi **Feinance**.
 
+## Branding
+
+- Sumber logo: `Feinance.png` di root; aset yang dipakai aplikasi adalah `assets/Feinance.png` (512×512).
+- Ikon peluncur adaptif menaruh logo 264/432 dari kanvas agar tidak terpotong mask bulat; ikon legacy memakai 74% lebar ikon.
+- Palet diambil dari logo: teal tua `#0F4748`, aksen `#126C6D`, soft `#6FD0CB`. Hijau pemasukan dan merah pengeluaran tetap semantik.
+- Judul tiap tab memakai `TabPageHeader` dengan tinggi tetap dan `SafeArea` atas, jadi jarak dari status bar sama di Beranda, Transaksi, Anggaran, Laporan, dan Pengaturan.
+
 ## Struktur database
 
 SQLite dibuat oleh Drift. Semua nominal disimpan sebagai bilangan bulat Rupiah.
